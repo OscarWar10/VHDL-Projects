@@ -7,10 +7,27 @@ Implementación VHDL de un SPI Master. Incluye el código fuente y el testbench 
 * **SPI_Master_tb.vhdl:** Testbench para simular el diseño y comprobar su comportamiento.
 
 ## ⚙️ Descripción de la Entidad
-La entidad de encarga de realizar un intercambio de información con otro módulo diferente. Este intercambio de información se lleva a cabo mediante SPI (Serial Peripheral Interface), un protocolo de comunicación serie
-síncrono, full-duplex y de tipo maestro-esclavo o master-slave.
+La entidad se encarga de realizar un intercambio de información a través de SPI (Serial Peripheral Interface) con otro módulo esclavo. SPI es un protocolo de comunicación serie síncrono, full-duplex y de tipo maestro-esclavo o master-slave. Este módulo es el maestro y el otro, el esclavo. El maestro debe seleccionar el esclavo con el que desea comunicarse y generar una señal de reloj SCLK que permita la sincronización en el intercambio de datos entre ambos módulos. Además, deberá permitir almacenar tanto el dato recibido como el que se dispone a enviar, entre otras cosas.
 
-El maestro realiza las siguientes acciones:
+Normalmente un único maestro se mantiene conectado a varios dispositivos esclavos, los cuales selecciona mediante las líneas de selección SS0, SS1, SS2... En este caso el maestro está conectado únicamente a un esclavo
+por simplicidad. De todos modos, en caso de querer modificar y permitir la comunicación con varios esclavos, dicha modificación no supondría un gran problema. Convendría añadir varios puertos de salida SS0, SS1, SS2...
+según el número de esclavos y tratar su activación o desactivación mediante la FSM, de igual forma que se hace ahora. Por parte del esclavo no haría falta ningún cambio. Cada esclavo esta diseñado para atender las
+comunicaciones solamente cuando su línea de selección SS pasa a nivel bajo '0'.
+
+SPI cuenta con 4 modos de funcionamiento en función de la polaridad del reloj en reposo **CPOL** y la fase de muestro **CPHA**. En este caso se utiliza el Modo 0, tanto para el maestro como el esclavo ya que ambos
+deben compartirlo.
+
+| Modo SPI | CPOL | CPHA | Estado en reposo (SCLK) | Flanco de Muestreo (Lectura) | Cambio de Dato (Escritura) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Modo 0** | 0 | 0 | Bajo '0' | Flanco de subida | Flanco de bajada |
+| **Modo 1** | 0 | 1 | Bajo '0' | Flanco de bajada | Flanco de subida |
+| **Modo 2** | 1 | 0 | Alto '1' | Flanco de bajada | Flanco de subida |
+| **Modo 3** | 1 | 1 | Alto '1' | Flanco de subida | Flanco de bajada |
+
+* **CPOL (`0` / `1`):** Define el nivel lógico de la señal de reloj SCLK cuando no hay transmisión activa.
+* **CPHA (`0` / `1`):** Define si los datos se capturan en el primer flanco `0` o en el segundo flanco `1` de cada ciclo de reloj.
+
+En resúmen, el maestro realiza las siguientes acciones:
 * Generar la señal de reloj SCLK.
 * Controlar las líneas de selección del esclavo (SS).
 * Iniciar y finalizar las transmisiones de datos.
