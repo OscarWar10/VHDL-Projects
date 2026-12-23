@@ -35,7 +35,7 @@ La máquina de estados diseñada es de tipo Moore, las salidas dependen únicame
 * count (input): Indica el número de bits enviados/recibidos.
 * enableProcess (output): Habilita con un nivel alto '1' al Prescaler para la generación de la señal de reloj SCLK.
 * endProcess (output): Reinicia mediante un nivel alto '1' el contador y permite la carga del dato recibido en el puerto DATA_RECEIVED.
-* SS (output): Controla la línea de selección conmutando entre '0' y '1'.
+* SS (output): Controla la línea de selección del esclavo conmutando entre '0' y '1'.
 
 <p align="center">
   <img width="650" align = center src="../../StateDiagrams/SPI_Master_FSM.png">
