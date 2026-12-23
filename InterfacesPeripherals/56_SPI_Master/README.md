@@ -43,7 +43,7 @@ El diagrama de bloques del diseño está formado por los siguientes componentes 
 * Máquina de Estados Finita (FSM): Maneja el control de los componentes anteriores mediante tres estados (IDLE, PROCESSING, DONE) y algunas señales.
 
 <p align="center">
-  <img width="650" align = center src="../../BlocksDiagrams/SPI_Master_Diagram.jpg">
+  <img width="650" align = center src="../../BlockDiagrams/SPI_Master_Diagram.jpg">
 </p>
 
 ## ⚙️ Máquina de Estados FSM
