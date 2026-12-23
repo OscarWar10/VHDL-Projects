@@ -24,8 +24,10 @@ El diagrama de bloques del diseño está formado por los siguientes componentes 
 * Prescaler: Proporciona la señal de reloj SCLK cuya frecuencia es de 1 MHz y cuyos pulsos duran un periodo de la señal CLK, 10 ns.
 * Contador Bits: Cuenta el número de bits enviados y recibidos de acuerdo a los pulsos de activación de SCLK.
 * Máquina de Estados Finita (FSM): Maneja el control de los componentes anteriores mediante tres estados (IDLE, PROCESSING, DONE) y algunas señales.
-  
-<img width="495" src="../../BlocksDiagrams/SPI_Master_Diagram.jpg">
+
+<p align="center">
+  <img width="650" align = center src="../../BlocksDiagrams/SPI_Master_Diagram.jpg">
+</p>
 
 ## ⚙️ Máquina de Estados FSM
 La máquina de estados diseñada es de tipo Moore, las salidas dependen únicamente del estado actual. Esta FSM cuenta con dos entradas y tres salidas:
@@ -34,3 +36,7 @@ La máquina de estados diseñada es de tipo Moore, las salidas dependen únicame
 * enableProcess (output): Habilita con un nivel alto '1' al Prescaler para la generación de la señal de reloj SCLK.
 * endProcess (output): Reinicia mediante un nivel alto '1' el contador y permite la carga del dato recibido en el puerto DATA_RECEIVED.
 * SS (output): Controla la línea de selección conmutando entre '0' y '1'.
+
+<p align="center">
+  <img width="650" align = center src="../../StateDiagrams/SPI_Master_FSM.png">
+</p>
