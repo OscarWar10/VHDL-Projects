@@ -8,7 +8,7 @@ end SPI_Master_tb;
 
 architecture sim of SPI_Master_tb is
 
-    -- Bits Are Sent/Received Every 1000 ns Which Is The Period Of SCLK. Total SPI Frame Takes 8 Times That, Plus An Extra Time For Preparation And Finalization.
+    -- Bits Are Sent/Received Every 1000 ns Which Is The Period Of SCLK. Total SPI Frame Takes 8 Times That, Plus An Extra Time For Preparation And Ending.
     constant TIME_BETWEEN_SPI_FRAMES : time := 8100 ns;
     
     signal CLK_i : std_logic := '0';
