@@ -78,5 +78,21 @@ La idea original viene del repositorio **VHDL-100-Projects** donde se pueden adq
 43. [Traffic Light Controller (3 Lights).](./CombinationalBasics/1_AND_Gate)
 44. [Pedestrian Traffic Light Controller.](./CombinationalBasics/1_AND_Gate)
 45. [Elevator Controller (2 Floors).](./CombinationalBasics/1_AND_Gate)
+46. [Sequence Detector (1011).](./CombinationalBasics/1_AND_Gate)
+47. [Sequence Detector Overlapping (1101).](./CombinationalBasics/1_AND_Gate)
+48. [Vending Machine Controller.](./CombinationalBasics/1_AND_Gate)
+49. [Digital Lock System With Password.](./CombinationalBasics/1_AND_Gate)
+50. [PWM Generator.](./CombinationalBasics/1_AND_Gate)
+51. [Frequency Divider.](./CombinationalBasics/1_AND_Gate)
+52. [Stopwatch.](./CombinationalBasics/1_AND_Gate)
 
+---
+
+### 🔹 Interfaces y Periféricos.
+
+53. [UART Transmitter.](./CombinationalBasics/1_AND_Gate)
+54. [UART Receiver.](./CombinationalBasics/1_AND_Gate)
+55. [UART Transceiver (TX + RX).](./CombinationalBasics/1_AND_Gate)
+56. [SPI Master.](./CombinationalBasics/1_AND_Gate)
+57. [SPI Slave.](./CombinationalBasics/1_AND_Gate)
 
