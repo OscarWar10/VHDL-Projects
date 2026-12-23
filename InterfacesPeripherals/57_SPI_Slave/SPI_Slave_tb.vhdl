@@ -9,7 +9,7 @@ end SPI_Slave_tb;
 architecture sim of SPI_Slave_tb is
 
     -- Bits Are Sent Every 1000 ns Which Is The Period Of SCLK. Total SPI Frame Takes 8 Times That Plus An Extra Time For Preparation And Ending.
-    -- Since Waiting Times Are Implemented Inside Process, This Time Has To Be Lower.
+    -- Since Waiting Times Are Implemented Inside Process, This Time Has To Be Lower Compared To SPI Master Test Bench.
     constant TIME_BETWEEN_SPI_FRAMES : time := 100 ns;
 
     signal CLK_i : std_logic := '0';
