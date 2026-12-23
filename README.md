@@ -93,6 +93,6 @@ La idea original viene del repositorio **VHDL-100-Projects** donde se pueden adq
 53. [UART Transmitter.](./CombinationalBasics/1_AND_Gate)
 54. [UART Receiver.](./CombinationalBasics/1_AND_Gate)
 55. [UART Transceiver (TX + RX).](./CombinationalBasics/1_AND_Gate)
-56. [SPI Master.](./CombinationalBasics/1_AND_Gate)
-57. [SPI Slave.](./CombinationalBasics/1_AND_Gate)
+56. [SPI Master.](./InterfacesPeripherals/56_SPI_Master)
+57. [SPI Slave.](./InterfacesPeripherals/57_SPI_Slave)
 
