@@ -90,9 +90,9 @@ La idea original viene del repositorio **VHDL-100-Projects** donde se pueden adq
 
 ### 🔹 Interfaces y Periféricos.
 
-53. [UART Transmitter.](./CombinationalBasics/1_AND_Gate)
-54. [UART Receiver.](./CombinationalBasics/1_AND_Gate)
-55. [UART Transceiver (TX + RX).](./CombinationalBasics/1_AND_Gate)
+53. [UART Transmitter.](./InterfacesPeripherals/53_UART_Transmitter)
+54. [UART Receiver.](./InterfacesPeripherals/54_UART_Receiver)
+55. [UART Transceiver (TX + RX).](./InterfacesPeripherals/55_UART_Transceiver)
 56. [SPI Master.](./InterfacesPeripherals/56_SPI_Master)
 57. [SPI Slave.](./InterfacesPeripherals/57_SPI_Slave)
 
