@@ -34,6 +34,20 @@ En resúmen, el maestro realiza las siguientes acciones:
 * Enviar y recibir datos de forma full-duplex.
 * Almacenar el dato recibido y el pendiente por enviar.
 
+### ⚙️ Puertos de la Entidad
+| Puerto | Tipo | Descripción |
+| :--- | :---: | :--- |
+| CLK | IN | Señal de reloj de 100 MHz compartida por todos los bloques secuenciales. |
+| RST | IN | Señal de reset activa a nivel alto. |
+| DATA_TO_SEND | IN | 0 |
+| DATA_TO_SEND_OK | IN | 1 |
+| MISO | IN | 0 |
+| MOSI | OUT | 1 |
+| SCLK | OUT | 0 |
+| SS | OUT | 0 |
+| DATA_RECEIVED | OUT | 1 |
+| DATA_RECEIVED_OK | OUT | 0 |
+
 ## ⚙️ Diagrama de Bloques Interno
 El diagrama de bloques del diseño está formado por los siguientes componentes y sus respectivas funciones:
 * Registro Datos Envío: Almacena el dato de 8 bits a enviar al esclavo y proporciona a través de MOSI cada uno de los bits en comunicación serie.
@@ -41,6 +55,8 @@ El diagrama de bloques del diseño está formado por los siguientes componentes 
 * Prescaler: Proporciona la señal de reloj SCLK cuya frecuencia es de 1 MHz y cuyos pulsos duran un periodo de la señal CLK, 10 ns.
 * Contador Bits: Cuenta el número de bits enviados y recibidos de acuerdo a los pulsos de activación de SCLK.
 * Máquina de Estados Finita (FSM): Maneja el control de los componentes anteriores mediante tres estados (IDLE, PROCESSING, DONE) y algunas señales.
+
+Todos los bloques secuenciales están conectados a CLK y RST pero por simplicidad en el esquema no se han ilustrado.
 
 <p align="center">
   <img width="650" align = center src="../../BlockDiagrams/SPI_Master_Diagram.jpg">
