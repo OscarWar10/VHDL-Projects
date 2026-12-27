@@ -79,7 +79,10 @@ Para verificar el funcionamiento de la entidad se hace uso de un test bench que 
 
 Cada uno de los intercambios de datos dura alrededor de 8000 ns (8 pulsos de SCLK con ciclos de 1000 ns --> 1 MHz) ya que se deben generar 8 pulsos de SCLK correspondientes a cada uno de los bits del dato enviado y recibido.
 
-En las formas de onda se puede ver como por cada dato generado el maestro produce 8 pulsos de la señal de reloj SCLK. La señal SS que controla la línea de selección permanece a nivel bajo durante toda la transmisión y vuelve a nivel alto cuando esta acaba. En el final de la transmisión también podemos ver como el dato recibido se actualiza en el puerto DATA_RECEIVED y la señal de validación DATA_RECEIVED_OK se activa en el mismo pulso de CLK que se actualiza DATA_RECEIVED.
+En las formas de onda se puede ver como por cada dato generado el maestro produce 8 pulsos de la señal de reloj SCLK. La señal SS que controla la línea de selección permanece a nivel bajo durante toda la transmisión y vuelve a nivel alto cuando esta acaba. En el final de la transmisión también podemos ver como el dato recibido se actualiza en el puerto DATA_RECEIVED y la señal de validación DATA_RECEIVED_OK se activa (durante un ciclo de CLK) en el mismo pulso de CLK que se actualiza DATA_RECEIVED. El puerto MOSI, por el que se transmiten los datos bit a bit al esclavo cambia en función de los bits que se envían. En cada dato se empieza siempre por el LSB. De la misma forma funciona MISO.
+* x"10": 0 - 0 - 0 - 0 - 1 - 0 - 0 - 0. 
+* x"33": 1 - 1 - 0 - 0 - 1 - 1 - 0 - 0.
+* x"80": 0 - 0 - 0 - 0 - 0 - 0 - 0 - 1.
 
 ### 📊 Formas de Ondas
 <img width="2000" align = center src="../../Waveforms/SPI_Master.png">
