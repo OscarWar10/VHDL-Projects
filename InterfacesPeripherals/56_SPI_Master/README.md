@@ -7,7 +7,7 @@ Implementación VHDL de un SPI Master. Incluye el código fuente y el testbench 
 * **SPI_Master_tb.vhdl:** Testbench para simular el diseño y comprobar su comportamiento.
 
 ## ⚙️ Descripción de la Entidad
-La entidad se encarga de realizar un intercambio de información a través de SPI (Serial Peripheral Interface) con otro módulo esclavo. SPI es un protocolo de comunicación serie síncrono, full-duplex y de tipo maestro-esclavo o master-slave. Este módulo es el maestro y el otro, el esclavo. El maestro debe seleccionar el esclavo con el que desea comunicarse y generar una señal de reloj SCLK que permita la sincronización en el intercambio de datos entre ambos módulos. Además, deberá permitir almacenar tanto el dato recibido como el que se dispone a enviar, entre otras cosas.
+La entidad se encarga de realizar un intercambio de información a través de SPI (Serial Peripheral Interface) con otro módulo esclavo. SPI es un protocolo de comunicación serie síncrono, full-duplex y de tipo maestro-esclavo o master-slave. Este módulo se trata del maestro. El maestro debe seleccionar el esclavo con el que desea comunicarse y generar una señal de reloj SCLK que permita la sincronización en el intercambio de datos entre ambos módulos. Además, deberá permitir almacenar tanto el dato recibido como el que se dispone a enviar, entre otras cosas.
 
 Normalmente un único maestro se mantiene conectado a varios dispositivos esclavos, los cuales selecciona mediante las líneas de selección SS0, SS1, SS2... En este caso el maestro está conectado únicamente a un esclavo
 por simplicidad. De todos modos, en caso de querer modificar y permitir la comunicación con varios esclavos, dicha modificación no supondría un gran problema. Convendría añadir varios puertos de salida SS0, SS1, SS2...
@@ -38,15 +38,15 @@ En resúmen, el maestro realiza las siguientes acciones:
 | Puerto | Tipo | Descripción |
 | :--- | :---: | :--- |
 | CLK | IN | Señal de reloj de 100 MHz compartida por todos los bloques secuenciales. |
-| RST | IN | Señal de reset activa a nivel alto. |
-| DATA_TO_SEND | IN | 0 |
-| DATA_TO_SEND_OK | IN | 1 |
-| MISO | IN | 0 |
-| MOSI | OUT | 1 |
-| SCLK | OUT | 0 |
-| SS | OUT | 0 |
-| DATA_RECEIVED | OUT | 1 |
-| DATA_RECEIVED_OK | OUT | 0 |
+| RST | IN | Señal asíncrona de reset activa a nivel alto. |
+| DATA_TO_SEND | IN | Dato de 8 bits a enviar al esclavo. |
+| DATA_TO_SEND_OK | IN | Señal de validación del nuevo dato a enviar. |
+| MISO | IN | Master-In-Slave-Out: Puerto por el que llegan los bits en serie del esclavo. |
+| MOSI | OUT | Master-Out-Slave-In: Puerto por el que salen los bits en serie hacia el esclavo. |
+| SCLK | OUT | Señal de reloj de 1 MHz generada por el maestro. |
+| SS | OUT | Línea de selección del esclavo. |
+| DATA_RECEIVED | OUT | Dato de 8 bits recibido del esclavo. |
+| DATA_RECEIVED_OK | OUT | Señal de validación del dato recibido. |
 
 ## ⚙️ Diagrama de Bloques Interno
 El diagrama de bloques del diseño está formado por los siguientes componentes y sus respectivas funciones:
@@ -56,20 +56,24 @@ El diagrama de bloques del diseño está formado por los siguientes componentes 
 * Contador Bits: Cuenta el número de bits enviados y recibidos de acuerdo a los pulsos de activación de SCLK.
 * Máquina de Estados Finita (FSM): Maneja el control de los componentes anteriores mediante tres estados (IDLE, PROCESSING, DONE) y algunas señales.
 
-Todos los bloques secuenciales están conectados a CLK y RST pero por simplicidad en el esquema no se han ilustrado.
+Los bloques secuenciales trabajan de acuerdo a la señal de reloj común CLK (cuya frecuencia es 100 MHz). Por otro lado, cuentan con la señal asíncrona RST que permite operar un reset sobre estos bloques y establecerlos en un estado inicial. La conexión entre estos bloques secuenciales y las señales CLK y RST no se ha ilustrado por simplicidad en el esquemático.
 
 <p align="center">
-  <img width="650" align = center src="../../BlockDiagrams/SPI_Master_Diagram.jpg">
+  <img width="900" align = center src="../../BlockDiagrams/SPI_Master_Diagram.jpg">
 </p>
 
 ## ⚙️ Máquina de Estados FSM
 La máquina de estados diseñada es de tipo Moore, las salidas dependen únicamente del estado actual. Esta FSM cuenta con dos entradas y tres salidas:
 * DATA_TO_SEND_OK (input): Indica con un nivel alto '1' que hay un nuevo dato que enviar.
 * count (input): Indica el número de bits enviados/recibidos.
-* enableProcess (output): Habilita con un nivel alto '1' al Prescaler para la generación de la señal de reloj SCLK.
-* endProcess (output): Reinicia mediante un nivel alto '1' el contador y permite la carga del dato recibido en el puerto DATA_RECEIVED.
-* SS (output): Controla la línea de selección del esclavo conmutando entre '0' y '1'.
+* enableProcess (output): Habilita con un nivel alto al Prescaler para la generación de la señal de reloj SCLK.
+* endProcess (output): Reinicia mediante un nivel alto el contador y permite la carga del dato recibido en el puerto DATA_RECEIVED.
+* SS (output): Controla la línea de selección del esclavo conmutando entre y '0' y '1'.
 
 <p align="center">
   <img width="650" align = center src="../../StateDiagrams/SPI_Master_FSM.png">
 </p>
+
+## ⚙️ Simulación y Salidas Esperadas
+Para verificar el funcionamiento de la entidad se hace uso de un test bench que lanza estímulos sobre los puertos de entrada para verificar el comportamiento de los puertos de salida. En la simulación el maestro envía tres datos x"10", x"33", x"80" al esclavo y en los tres casos siempre recibe x"FF" de su parte.
+### 📊 Formas de Ondas
