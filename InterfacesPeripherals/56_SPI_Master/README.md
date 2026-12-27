@@ -76,4 +76,7 @@ La máquina de estados diseñada es de tipo Moore, las salidas dependen únicame
 
 ## ⚙️ Simulación y Salidas Esperadas
 Para verificar el funcionamiento de la entidad se hace uso de un test bench que lanza estímulos sobre los puertos de entrada para verificar el comportamiento de los puertos de salida. En la simulación el maestro envía tres datos x"10", x"33", x"80" al esclavo y en los tres casos siempre recibe x"FF" de su parte.
+
 ### 📊 Formas de Ondas
+<img width="950" align = center src="../../Waveforms/SPI_Master.png">
+
