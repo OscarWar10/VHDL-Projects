@@ -77,6 +77,10 @@ La máquina de estados diseñada es de tipo Moore, las salidas dependen únicame
 ## ⚙️ Simulación y Salidas Esperadas
 Para verificar el funcionamiento de la entidad se hace uso de un test bench que lanza estímulos sobre los puertos de entrada para verificar el comportamiento de los puertos de salida. En la simulación el maestro envía tres datos x"10", x"33", x"80" al esclavo y en los tres casos siempre recibe x"FF" de su parte.
 
+Cada uno de los intercambios de datos dura alrededor de 8000 ns (8 pulsos de SCLK con ciclos de 1000 ns --> 1 MHz) ya que se deben generar 8 pulsos de SCLK correspondientes a cada uno de los bits del dato enviado y recibido.
+
+En las formas de onda se puede ver como por cada dato generado el maestro produce 8 pulsos de la señal de reloj SCLK. La señal SS que controla la línea de selección permanece a nivel bajo durante toda la transmisión y vuelve a nivel alto cuando esta acaba. En el final de la transmisión también podemos ver como el dato recibido se actualiza en el puerto DATA_RECEIVED y la señal de validación DATA_RECEIVED_OK se activa en el mismo pulso de CLK que se actualiza DATA_RECEIVED.
+
 ### 📊 Formas de Ondas
-<img width="950" align = center src="../../Waveforms/SPI_Master.png">
+<img width="2000" align = center src="../../Waveforms/SPI_Master.png">
 
