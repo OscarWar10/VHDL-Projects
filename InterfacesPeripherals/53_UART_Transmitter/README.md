@@ -6,20 +6,20 @@ Implementación VHDL de un UART Transmitter. Incluye el código fuente y el test
 * **UART_Transmitter.vhdl:** Código fuente con la entidad y la arquitectura.
 * **UART_Transmitter_tb.vhdl:** Testbench para simular el diseño y comprobar su comportamiento.
 
-## ⚙️ Descripción de la Entidad
+## 🧩 Descripción de la Entidad
 
 
-### ⚙️ Puertos de la Entidad
+### 🔌 Puertos de la Entidad
 
 
-## ⚙️ Diagrama de Bloques Interno
+## 🗺️ Diagrama de Bloques Interno
 
 
-## ⚙️ Máquina de Estados FSM
+## 🔄 Máquina de Estados FSM
 
 
-## ⚙️ Simulación y Salidas Esperadas
+## 🧪 Simulación y Salidas Esperadas
 
 
-### 📊 Formas de Ondas
+### 📈 Formas de Ondas
 
