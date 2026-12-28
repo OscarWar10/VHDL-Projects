@@ -79,7 +79,7 @@ begin
             when IDLE =>
                 if (DATA_OK = '1') then next_state <= SENDING; else next_state <= IDLE; end if;
             when SENDING =>
-                if (numBitsSent = 11) then next_state <= DONE; else next_state <= SENDING; end if;
+                if (numBitsSent = 11) then next_state <= DONE; else next_state <= SENDING; end if;                    -- 11 Bits Ensures That STOP Bit Remains In TX The Required Duration. 
             when DONE =>
                 next_state <= IDLE;
             when others =>
